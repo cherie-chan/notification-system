@@ -1,6 +1,6 @@
 .attention-app {
-  --color-surface: #ffffff;
-  --color-ink: #111111;
+  --color-surface: #fbfaf6;
+  --color-ink: #141311;
   position: relative;
   flex: 1;
   display: flex;
@@ -12,24 +12,34 @@
 
 .attention-app-back {
   position: absolute;
-  top: 0;
+  top: 44px;
   left: 0;
   z-index: 2;
-  font-family: inherit;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--color-muted);
   background: none;
   border: none;
-  padding: 16px 20px 0;
+  padding: 8px 20px;
   cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s var(--ease-signal);
+}
+
+.attention-app-back:hover {
+  color: var(--color-ink);
+}
+
+.attention-app-back:active {
+  transform: translateX(-2px);
 }
 
 .attention-app-body {
   flex: 1;
   min-height: 0;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
+  padding: 64px 0 100px;
   overflow-y: auto;
 }
 

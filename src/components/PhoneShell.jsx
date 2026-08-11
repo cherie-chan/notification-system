@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import StatusBar from "./StatusBar";
 import "./PhoneShell.css";
 
 const PhoneShell = forwardRef(function PhoneShell({ children, screen, overlay }, ref) {
@@ -8,6 +9,7 @@ const PhoneShell = forwardRef(function PhoneShell({ children, screen, overlay },
     <div className={`phone-shell-backdrop${isAttention ? " phone-shell-backdrop--attention" : ""}`}>
       <div className="phone-shell" ref={ref}>
         {children}
+        <StatusBar />
         {overlay.phase !== "hidden" && (
           <div
             className={`launch-overlay launch-overlay--${overlay.phase}`}

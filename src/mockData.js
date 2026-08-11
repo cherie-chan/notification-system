@@ -7,7 +7,7 @@ export const homeApps = [
   { id: "messenger", name: "Messenger" },
   { id: "wechat", name: "WeChat" },
   { id: "line", name: "LINE" },
-  { id: "instagram", name: "Instagram" },
+  { id: "notion", name: "Notion" },
   { id: "attention", name: "Signal", isAttention: true },
 ];
 
@@ -21,8 +21,14 @@ export const offWorkStateB = {
     app: "Slack",
     team: "Checkout team",
     message: "Production is blocked and the team needs your decision.",
-    reasons: ["Production impact", "Direct request", "Team has been blocked"],
+    reasons: ["Production impact", "Direct request"],
   },
+  held: [
+    { app: "Teams", message: "Design sync notes are ready for review." },
+    { app: "Gmail", message: "Q3 roadmap doc shared with you." },
+    { app: "WhatsApp", message: "Ops team: Standup moved to 10am." },
+    { app: "Notion", message: "Meeting notes updated in the project doc." },
+  ],
 };
 
 export const notificationStack = [
@@ -34,12 +40,12 @@ export const notificationStack = [
   },
   { app: "Gmail", team: "Finance", message: "Invoice #4021 is overdue.", time: "4m" },
   { app: "Teams", team: "Design sync", message: "Meeting starts in 10 minutes.", time: "9m" },
-  { app: "WhatsApp", team: "Mom", message: "Call me when you get a chance!", time: "13m" },
-  { app: "Messages", team: "Alex", message: "Are we still on for lunch?", time: "18m" },
+  { app: "WhatsApp", team: "Ops team", message: "Can you call in for the incident bridge?", time: "13m" },
+  { app: "Messages", team: "Alex", message: "Can you review my PR before EOD?", time: "18m" },
   { app: "Messenger", team: "Jordan", message: "Sent you the file you asked for.", time: "21m" },
-  { app: "Instagram", team: "jess.codes", message: "liked your photo.", time: "25m" },
-  { app: "WeChat", team: "Family group", message: "38 new messages", time: "31m" },
-  { app: "LINE", team: "Travel plans", message: "Sent a sticker.", time: "40m" },
+  { app: "Notion", team: "Product", message: "New comment on the roadmap doc.", time: "25m" },
+  { app: "WeChat", team: "APAC team", message: "38 new messages", time: "31m" },
+  { app: "LINE", team: "Tokyo office", message: "Sent the deck for tomorrow's review.", time: "40m" },
 ];
 
 export const workModeData = {
@@ -53,12 +59,10 @@ export const workModeData = {
     {
       title: "Sarah — decision needed",
       subtitle: "Slack",
-      dot: "yellow",
     },
     {
       title: "Checkout issue",
       subtitle: "Resolved overnight. No action needed.",
-      dot: "gray",
     },
   ],
   learned: "You tend to ignore routine project updates outside work hours.",

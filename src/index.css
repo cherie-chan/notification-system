@@ -1,15 +1,21 @@
 :root {
-  --color-ink: #ffffff;
-  --color-surface: #111111;
-  --color-backdrop: #ffffff;
-  --color-border: #333333;
-  --color-muted: #8a8a8a;
-  --color-red: #e5484d;
-  --color-yellow: #f5a623;
-  --color-app-icon: #888888;
-  --color-app-label: #aaaaaa;
+  --color-ink: #f3f2ed;
+  --color-surface: #0a0a0b;
+  --color-backdrop: #ecebe3;
+  --color-border: #2a2a29;
+  --color-muted: #8c8c82;
+  --color-red: #ff5d50;
+  --color-yellow: #ffb627;
+  --color-app-icon: #6e6e64;
+  --color-app-label: #a6a69b;
 
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ease-signal: cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 * {
@@ -24,4 +30,41 @@ body {
 
 button {
   font-family: inherit;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.disclosure {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.disclosure:hover {
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

@@ -11,7 +11,7 @@
 }
 
 .phone-shell-backdrop--attention {
-  background: #111111;
+  background: var(--color-surface);
 }
 
 .phone-shell {
@@ -24,12 +24,14 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  isolation: isolate;
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.4);
 }
 
 .launch-overlay {
   position: absolute;
   inset: 0;
-  background: #ffffff;
+  background: #fbfaf6;
   pointer-events: none;
   z-index: 10;
   border-radius: 40px;

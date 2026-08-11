@@ -3,6 +3,8 @@ import { workModeData } from "../mockData";
 import AttentionItem from "./AttentionItem";
 import "./WorkModeScreen.css";
 
+const today = new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+
 function WorkModeScreen() {
   const [openKey, setOpenKey] = useState(null);
 
@@ -10,6 +12,7 @@ function WorkModeScreen() {
 
   return (
     <div className="work-mode-screen">
+      <div className="eyebrow work-mode-eyebrow">At work · {today}</div>
       <h1 className="work-mode-greeting">You're back.</h1>
 
       <ul className="work-mode-metrics">
@@ -21,18 +24,16 @@ function WorkModeScreen() {
               {metric.expandKey ? (
                 <button
                   type="button"
-                  className="work-mode-metric-btn"
+                  className="work-mode-metric-btn disclosure"
                   aria-expanded={isOpen}
                   onClick={() => toggle(metric.expandKey)}>
                   <AttentionItem
-                    dot={metric.dot}
                     title={`${metric.value} ${metric.label}`}
                     muted={metric.dot !== "yellow"}
                   />
                 </button>
               ) : (
                 <AttentionItem
-                  dot={metric.dot}
                   title={`${metric.value} ${metric.label}`}
                   muted={metric.dot !== "yellow"}
                 />
@@ -41,7 +42,7 @@ function WorkModeScreen() {
               {isOpen && metric.expandKey === "worthAttention" && (
                 <div className="work-mode-card">
                   {workModeData.worthAttention.map((entry) => (
-                    <AttentionItem key={entry.title} dot={entry.dot} title={entry.title} subtitle={entry.subtitle} />
+                    <AttentionItem key={entry.title} title={entry.title} subtitle={entry.subtitle} />
                   ))}
                 </div>
               )}

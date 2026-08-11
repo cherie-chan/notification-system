@@ -9,10 +9,15 @@ function NotificationStack() {
 
       <div className="notification-stack-list">
         {notificationStack.map((n, i) => (
-          <div key={i} className="notification-stack-card">
-            <div className="notification-stack-card-app">{n.app} · {n.team}</div>
-            <div className="notification-stack-card-message">{n.message}</div>
-            <div className="notification-stack-card-time">{n.time}</div>
+          <div key={i} className="notification-stack-card" style={{ '--i': i }}>
+            <span className="notification-stack-card-dot" aria-hidden="true" />
+            <div className="notification-stack-card-body">
+              <div className="notification-stack-card-app">
+                {n.app} · {n.team}
+              </div>
+              <div className="notification-stack-card-message">{n.message}</div>
+              <div className="notification-stack-card-time">{n.time}</div>
+            </div>
           </div>
         ))}
       </div>

@@ -2,19 +2,25 @@ import './ModeToggle.css'
 
 function ModeToggle({ checked, onChange, offLabel, onLabel }) {
   return (
-    <label className="mode-toggle">
-      <span className="mode-toggle-label">{checked ? onLabel : offLabel}</span>
-      <span className="mode-toggle-switch">
-        <input
-          type="checkbox"
-          checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
-        />
-        <span className="mode-toggle-track">
-          <span className="mode-toggle-knob" />
-        </span>
-      </span>
-    </label>
+    <div className="mode-toggle" role="group" aria-label="Work mode">
+      <span className={`mode-toggle-thumb${checked ? ' mode-toggle-thumb-right' : ''}`} aria-hidden="true" />
+      <button
+        type="button"
+        className={`mode-toggle-option${!checked ? ' active' : ''}`}
+        aria-pressed={!checked}
+        onClick={() => onChange(false)}
+      >
+        {offLabel}
+      </button>
+      <button
+        type="button"
+        className={`mode-toggle-option${checked ? ' active' : ''}`}
+        aria-pressed={checked}
+        onClick={() => onChange(true)}
+      >
+        {onLabel}
+      </button>
+    </div>
   )
 }
 

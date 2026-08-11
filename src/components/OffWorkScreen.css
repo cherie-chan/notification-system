@@ -1,17 +1,17 @@
 .off-work-screen {
-  padding: 24px;
+  padding: 0 24px;
 }
 
-.off-work-status {
-  font-weight: 700;
-  font-size: 13px;
-  margin-bottom: 16px;
+.off-work-eyebrow {
+  margin-bottom: 12px;
 }
 
 .off-work-heading {
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.01em;
   margin: 0 0 8px;
 }
 
@@ -20,33 +20,80 @@
   color: var(--color-muted);
 }
 
+.off-work-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.off-work-held-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
 .off-work-card {
-  margin-top: 32px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 16px;
+  margin-top: 28px;
+}
+
+.off-work-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.off-work-card-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border-radius: 10px;
+  background: #f3f1ea;
+  box-sizing: border-box;
+}
+
+.off-work-card-icon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.off-work-card-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .off-work-card-title {
   font-weight: 700;
   font-size: 14px;
-  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.off-work-card-team {
+  font-size: 12px;
+  color: var(--color-muted);
+  line-height: 1.3;
 }
 
 .off-work-card-message {
   font-size: 13px;
   line-height: 1.5;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .off-work-card-why {
-  font-weight: 700;
-  font-size: 12px;
-  margin-bottom: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--color-muted);
 }
 
 .off-work-card-reasons {
-  margin: 0 0 16px;
+  margin: 8px 0 0;
   padding-left: 18px;
   font-size: 13px;
   line-height: 1.6;
@@ -55,27 +102,59 @@
 
 .off-work-card-actions {
   display: flex;
-  gap: 8px;
-}
-
-.off-work-btn-primary,
-.off-work-btn-secondary {
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 8px;
-  cursor: pointer;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .off-work-btn-primary {
-  border: 1px solid var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-signal), opacity 0.15s ease;
+}
+
+.off-work-btn-primary:hover {
+  opacity: 0.7;
+}
+
+.off-work-btn-arrow {
+  transition: transform 0.15s var(--ease-signal);
+}
+
+.off-work-btn-primary:hover .off-work-btn-arrow {
+  transform: translateX(3px);
 }
 
 .off-work-btn-secondary {
-  border: 1px solid var(--color-border);
+  border: none;
   background: none;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s var(--ease-signal);
+}
+
+.off-work-btn-primary:active,
+.off-work-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.off-work-btn-secondary:hover {
   color: var(--color-ink);
 }
