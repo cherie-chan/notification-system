@@ -1,0 +1,46 @@
+.attention-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.attention-item-muted {
+  color: var(--color-muted);
+}
+
+.attention-item-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  box-sizing: border-box;
+}
+
+.attention-item-dot-red {
+  background: var(--color-red);
+}
+
+.attention-item-dot-yellow {
+  background: var(--color-yellow);
+}
+
+.attention-item-dot-gray {
+  background: var(--color-muted);
+}
+
+.attention-item-dot-outline {
+  background: transparent;
+  border: 1px solid var(--color-muted);
+}
+
+.attention-item-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.attention-item-subtitle {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}

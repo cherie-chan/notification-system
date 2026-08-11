@@ -1,0 +1,81 @@
+.off-work-screen {
+  padding: 24px;
+}
+
+.off-work-status {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.off-work-heading {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.off-work-held {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.off-work-card {
+  margin-top: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.off-work-card-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.off-work-card-message {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.off-work-card-why {
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.off-work-card-reasons {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.off-work-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.off-work-btn-primary,
+.off-work-btn-secondary {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.off-work-btn-primary {
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.off-work-btn-secondary {
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-ink);
+}

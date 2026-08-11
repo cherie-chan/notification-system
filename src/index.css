@@ -1,0 +1,27 @@
+:root {
+  --color-ink: #ffffff;
+  --color-surface: #111111;
+  --color-backdrop: #ffffff;
+  --color-border: #333333;
+  --color-muted: #8a8a8a;
+  --color-red: #e5484d;
+  --color-yellow: #f5a623;
+  --color-app-icon: #888888;
+  --color-app-label: #aaaaaa;
+
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-backdrop);
+  color: var(--color-ink);
+}
+
+button {
+  font-family: inherit;
+}
