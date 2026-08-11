@@ -52,7 +52,7 @@ export const workModeData = {
   name: "Cherie",
   metrics: [
     { label: "messages needed your attention", value: 3, dot: "yellow", expandKey: "worthAttention" },
-    { label: "messages came in", value: 37, dot: "gray" },
+    { label: "messages came in", value: 37, dot: "gray", expandKey: "cameIn" },
     { label: "patterns learned", value: 5, dot: "outline", expandKey: "learned" },
   ],
   worthAttention: [
@@ -63,6 +63,20 @@ export const workModeData = {
     {
       title: "Checkout issue",
       subtitle: "Resolved overnight. No action needed.",
+    },
+  ],
+  cameIn: [
+    {
+      title: "Standup notes posted",
+      subtitle: "Teams",
+    },
+    {
+      title: "Build passed",
+      subtitle: "CI bot",
+    },
+    {
+      title: "Weekly digest",
+      subtitle: "Gmail",
     },
   ],
   learned: "You tend to ignore routine project updates outside work hours.",

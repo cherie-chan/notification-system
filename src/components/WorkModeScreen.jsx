@@ -47,6 +47,14 @@ function WorkModeScreen() {
                 </div>
               )}
 
+              {isOpen && metric.expandKey === "cameIn" && (
+                <div className="work-mode-card">
+                  {workModeData.cameIn.map((entry) => (
+                    <AttentionItem key={entry.title} title={entry.title} subtitle={entry.subtitle} />
+                  ))}
+                </div>
+              )}
+
               {isOpen && metric.expandKey === "learned" && (
                 <div className="work-mode-card">
                   <div className="work-mode-learned">{workModeData.learned}</div>

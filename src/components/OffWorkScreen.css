@@ -17,6 +17,7 @@
 
 .off-work-held {
   font-size: 13px;
+  font-weight: 700;
   color: var(--color-muted);
 }
 
@@ -29,8 +30,10 @@
 .off-work-held-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding-left: 18px;
 }
 
 .off-work-card {
@@ -87,13 +90,14 @@
 }
 
 .off-work-card-why {
-  font-weight: 400;
+  font-weight: 700;
   font-size: 13px;
   color: var(--color-muted);
 }
 
 .off-work-card-reasons {
-  margin: 8px 0 0;
+  list-style-position: inside;
+  margin: 8px 0 8px;
   padding-left: 18px;
   font-size: 13px;
   line-height: 1.6;
@@ -121,7 +125,9 @@
   letter-spacing: 0.08em;
   padding: 0;
   cursor: pointer;
-  transition: transform 0.15s var(--ease-signal), opacity 0.15s ease;
+  transition:
+    transform 0.15s var(--ease-signal),
+    opacity 0.15s ease;
 }
 
 .off-work-btn-primary:hover {
@@ -147,7 +153,9 @@
   letter-spacing: 0.08em;
   padding: 0;
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.15s var(--ease-signal);
+  transition:
+    color 0.15s ease,
+    transform 0.15s var(--ease-signal);
 }
 
 .off-work-btn-primary:active,
