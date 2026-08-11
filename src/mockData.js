@@ -72,12 +72,40 @@ export const workModeData = {
     },
     {
       title: "Build passed",
-      subtitle: "CI bot",
+      subtitle: "Slack",
     },
     {
       title: "Weekly digest",
       subtitle: "Gmail",
     },
+    {
+      title: "New comment on roadmap doc",
+      subtitle: "Notion",
+    },
+    {
+      title: "Meeting rescheduled",
+      subtitle: "Teams",
+    },
+    {
+      title: "Deploy completed",
+      subtitle: "Slack",
+    },
   ],
-  learned: "You tend to ignore routine project updates outside work hours.",
+  learned: [
+    {
+      title: "You tend to ignore routine project updates outside work hours.",
+    },
+    {
+      title: "You respond fastest to messages from your direct team.",
+    },
+    {
+      title: "Meeting reminders rarely need immediate action.",
+    },
+    {
+      title: "You mute channels after 6pm on weekdays.",
+    },
+    {
+      title: "Newsletter and digest emails are almost always skipped.",
+    },
+  ],
 };

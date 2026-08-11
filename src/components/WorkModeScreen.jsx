@@ -5,6 +5,12 @@ import "./WorkModeScreen.css";
 
 const today = new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
 
+const expandedLists = {
+  worthAttention: workModeData.worthAttention,
+  cameIn: workModeData.cameIn,
+  learned: workModeData.learned,
+};
+
 function WorkModeScreen() {
   const [openKey, setOpenKey] = useState(null);
 
@@ -39,25 +45,11 @@ function WorkModeScreen() {
                 />
               )}
 
-              {isOpen && metric.expandKey === "worthAttention" && (
+              {isOpen && (
                 <div className="work-mode-card">
-                  {workModeData.worthAttention.map((entry) => (
+                  {expandedLists[metric.expandKey].map((entry) => (
                     <AttentionItem key={entry.title} title={entry.title} subtitle={entry.subtitle} />
                   ))}
-                </div>
-              )}
-
-              {isOpen && metric.expandKey === "cameIn" && (
-                <div className="work-mode-card">
-                  {workModeData.cameIn.map((entry) => (
-                    <AttentionItem key={entry.title} title={entry.title} subtitle={entry.subtitle} />
-                  ))}
-                </div>
-              )}
-
-              {isOpen && metric.expandKey === "learned" && (
-                <div className="work-mode-card">
-                  <div className="work-mode-learned">{workModeData.learned}</div>
                 </div>
               )}
             </li>
