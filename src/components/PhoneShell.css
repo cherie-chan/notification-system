@@ -2,6 +2,7 @@
   --launch-duration: 0.42s;
   --launch-ease: cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,6 +73,7 @@
   .phone-shell {
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     border: none;
     border-radius: 0;
   }
