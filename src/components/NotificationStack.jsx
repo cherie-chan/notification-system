@@ -1,10 +1,13 @@
 import { notificationStack } from '../mockData'
+import { useLiveTime } from '../useLiveTime'
 import './NotificationStack.css'
 
 function NotificationStack() {
+  const time = useLiveTime()
+
   return (
     <div className="notification-stack-overlay">
-      <div className="notification-stack-time">9:41</div>
+      <div className="notification-stack-time">{time}</div>
       <div className="notification-stack-count">{notificationStack.length} notifications</div>
 
       <div className="notification-stack-list">

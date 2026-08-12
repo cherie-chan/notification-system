@@ -1,17 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useLiveTime } from '../useLiveTime'
 import './StatusBar.css'
 
-function formatTime(date) {
-  return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-}
-
 function StatusBar() {
-  const [time, setTime] = useState(() => formatTime(new Date()))
-
-  useEffect(() => {
-    const id = setInterval(() => setTime(formatTime(new Date())), 15000)
-    return () => clearInterval(id)
-  }, [])
+  const time = useLiveTime()
 
   return (
     <div className="status-bar" aria-hidden="true">
