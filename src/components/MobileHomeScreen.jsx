@@ -1,10 +1,7 @@
 import { homeApps } from "../mockData";
 import "./MobileHomeScreen.css";
 
-// 0 = flooded with notifications, 1 = normal (nothing needs attention), 2 = exception (something needs attention)
-const SCENARIOS = [0, 1, 2];
-
-function MobileHomeScreen({ onOpenAttention, scenario, onScenarioChange, hideScenarios }) {
+function MobileHomeScreen({ onOpenAttention, scenario }) {
   return (
     <div className="home-screen">
       <div className="home-grid">
@@ -12,6 +9,7 @@ function MobileHomeScreen({ onOpenAttention, scenario, onScenarioChange, hideSce
           app.isAttention ? (
             <button key={app.id} type="button" className="home-app home-app-attention" onClick={onOpenAttention}>
               <span className="home-app-icon">
+                <span className="home-app-icon-mark" aria-hidden="true">S</span>
                 {scenario === 2 && <span className="home-app-badge">1</span>}
               </span>
               <span className="home-app-label">{app.name}</span>
@@ -24,21 +22,6 @@ function MobileHomeScreen({ onOpenAttention, scenario, onScenarioChange, hideSce
           ),
         )}
       </div>
-
-      {!hideScenarios && (
-        <div className="home-scenarios">
-          {SCENARIOS.map((n) => (
-            <button
-              key={n}
-              type="button"
-              className={`home-scenario${scenario === n ? " active" : ""}`}
-              onClick={() => onScenarioChange(n)}
-            >
-              {n}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import PhoneShell from "./components/PhoneShell";
 import MobileHomeScreen from "./components/MobileHomeScreen";
 import AttentionApp from "./components/AttentionApp";
 import NotificationStack from "./components/NotificationStack";
+import ScenarioSwitcher from "./components/ScenarioSwitcher";
 
 const ANIM_MS = 420;
 
@@ -36,19 +37,17 @@ function App() {
   const showHome = screen === "home" || overlay.phase === "closing";
 
   return (
-    <PhoneShell ref={phoneRef} screen={screen} overlay={overlay}>
-      {showHome ? (
-        <MobileHomeScreen
-          onOpenAttention={handleOpenAttention}
-          scenario={scenario}
-          onScenarioChange={setScenario}
-          hideScenarios={overlay.phase === "opening"}
-        />
-      ) : (
-        <AttentionApp onGoHome={handleGoHome} scenario={scenario} />
-      )}
-      {scenario === 0 && <NotificationStack />}
-    </PhoneShell>
+    <>
+      <PhoneShell ref={phoneRef} screen={screen} overlay={overlay}>
+        {showHome ? (
+          <MobileHomeScreen onOpenAttention={handleOpenAttention} scenario={scenario} />
+        ) : (
+          <AttentionApp onGoHome={handleGoHome} scenario={scenario} />
+        )}
+        {scenario === 0 && <NotificationStack />}
+      </PhoneShell>
+      <ScenarioSwitcher scenario={scenario} onScenarioChange={setScenario} />
+    </>
   );
 }
 

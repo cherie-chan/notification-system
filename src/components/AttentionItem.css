@@ -5,10 +5,12 @@
 .attention-item-title {
   font-weight: 400;
   font-size: 14px;
+  line-height: 1.4;
 }
 
 .attention-item-subtitle {
   font-size: 13px;
+  line-height: 1.4;
   color: var(--color-muted);
   margin-top: 2px;
 }

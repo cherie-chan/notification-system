@@ -3,8 +3,6 @@ import { workModeData } from "../mockData";
 import AttentionItem from "./AttentionItem";
 import "./WorkModeScreen.css";
 
-const today = new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
-
 const expandedLists = {
   worthAttention: workModeData.worthAttention,
   cameIn: workModeData.cameIn,
@@ -18,8 +16,8 @@ function WorkModeScreen() {
 
   return (
     <div className="work-mode-screen">
-      <div className="eyebrow work-mode-eyebrow">At work · {today}</div>
-      <h1 className="work-mode-greeting">You're back.</h1>
+      <div className="eyebrow work-mode-eyebrow">At work</div>
+      <h1 className="work-mode-greeting">While you were away.</h1>
 
       <ul className="work-mode-metrics">
         {workModeData.metrics.map((metric) => {
@@ -33,20 +31,14 @@ function WorkModeScreen() {
                   className="work-mode-metric-btn disclosure"
                   aria-expanded={isOpen}
                   onClick={() => toggle(metric.expandKey)}>
-                  <AttentionItem
-                    title={`${metric.value} ${metric.label}`}
-                    muted={metric.dot !== "yellow"}
-                  />
+                  <AttentionItem title={`${metric.value} ${metric.label}`} muted={metric.dot !== "yellow"} />
                 </button>
               ) : (
-                <AttentionItem
-                  title={`${metric.value} ${metric.label}`}
-                  muted={metric.dot !== "yellow"}
-                />
+                <AttentionItem title={`${metric.value} ${metric.label}`} muted={metric.dot !== "yellow"} />
               )}
 
               {isOpen && (
-                <div className="work-mode-card">
+                <div className="work-mode-card list-dash">
                   {expandedLists[metric.expandKey].map((entry) => (
                     <AttentionItem key={entry.title} title={entry.title} subtitle={entry.subtitle} />
                   ))}

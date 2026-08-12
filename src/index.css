@@ -9,8 +9,7 @@
   --color-app-icon: #6e6e64;
   --color-app-label: #a6a69b;
 
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-signal: cubic-bezier(0.4, 0, 0.2, 1);
 
   font-family: var(--font-mono);
@@ -34,6 +33,7 @@ button {
   appearance: none;
   -webkit-appearance: none;
   -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
 
 .eyebrow {
@@ -55,6 +55,16 @@ button {
 
 .disclosure:hover {
   color: var(--color-ink);
+}
+
+.list-dash {
+  list-style: none;
+}
+
+.list-dash > li::before,
+.list-dash .attention-item-title::before {
+  content: "/ ";
+  color: var(--color-muted);
 }
 
 :focus-visible {

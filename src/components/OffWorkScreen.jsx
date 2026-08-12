@@ -15,7 +15,7 @@ function OffWorkScreen({ variant }) {
 
       {hasSomething ? (
         <>
-          <h1 className="off-work-heading">1 thing currently needs your attention.</h1>
+          <h1 className="off-work-heading">1 thing worth interrupting you for.</h1>
 
           <button
             type="button"
@@ -25,7 +25,7 @@ function OffWorkScreen({ variant }) {
             {offWorkStateB.heldCount} other messages held
           </button>
           {showHeld && (
-            <div className="off-work-held-list">
+            <div className="off-work-held-list list-dash">
               {offWorkStateB.held.map((entry) => (
                 <AttentionItem key={entry.app} title={entry.app} subtitle={entry.message} />
               ))}
@@ -52,7 +52,7 @@ function OffWorkScreen({ variant }) {
               Why I'm interrupting
             </button>
             {showWhy && (
-              <ul className="off-work-card-reasons">
+              <ul className="off-work-card-reasons list-dash">
                 {offWorkStateB.item.reasons.map((reason) => (
                   <li key={reason}>{reason}</li>
                 ))}
@@ -74,7 +74,7 @@ function OffWorkScreen({ variant }) {
         </>
       ) : (
         <>
-          <h1 className="off-work-heading">Nothing currently needs your attention.</h1>
+          <h1 className="off-work-heading">Nothing worth interrupting you for.</h1>
           <div className="off-work-held">{offWorkStateA.heldCount} messages held</div>
         </>
       )}
